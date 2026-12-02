@@ -2,6 +2,8 @@ package main
 
 import "fmt"
 
+const NMAX int = 500
+
 type buku struct {
 	kode     string
 	judul    string
@@ -9,15 +11,15 @@ type buku struct {
 	tahun    int
 }
 
-type tabBuku [500]buku
+type tabBuku [NMAX]buku
 
 func tambahBuku(T *tabBuku, N *int) {
-	if *N >= 500 {
+	if *N < NMAX {
+		fmt.Scan(&T[*N].kode, &T[*N].judul, &T[*N].penerbit, &T[*N].tahun)
+		*N++
+	} else {
 		fmt.Println("data penuh")
-		return
 	}
-	fmt.Scan(&T[*N].kode, &T[*N].judul, &T[*N].penerbit, &T[*N].tahun)
-	*N++
 }
 
 func cetak(T tabBuku, N int, X string) {
@@ -29,14 +31,14 @@ func cetak(T tabBuku, N int, X string) {
 }
 
 func main() {
-	var T tabBuku
-	var N int
-	var penerbitCari string
+	var data tabBuku
+	var n int
+	var cariPenerbit string
 
 	for i := 0; i < 10; i++ {
-		tambahBuku(&T, &N)
+		tambahBuku(&data, &n)
 	}
 
-	fmt.Scan(&penerbitCari)
-	cetak(T, N, penerbitCari)
+	fmt.Scan(&cariPenerbit)
+	cetak(data, n, cariPenerbit)
 }
